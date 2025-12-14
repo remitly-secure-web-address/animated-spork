@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CCŁoud | Digital Marketplace</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/ecommerce.css">
+    <link rel="icon" type="image/png" sizes="512x512" href="images/favicon-512x512.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="images/android-chrome-192x192.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://js.paystack.co/v2/inline.js"></script>
+    <script>
+    // Auto-detect country → set currency (USD for international, NGN for Nigeria)
+    async function detectAndSetCurrency() {
+    try {
+        const res = await fetch('https://ipapi.co/json/');
+        const data = await res.json();
+        const isNigeria = data.country_code === 'NG';
+        
+        window.CURRENCY = isNigeria ? 'NGN' : 'USD';
+        window.CURRENCY_SYMBOL = isNigeria ? '₦' : '$';
+        window.CONVERSION_RATE = isNigeria ? 1600 : 1; // Update monthly (Dec 2025 rate)
+        
+        document.documentElement.setAttribute('data-currency', window.CURRENCY);
+    } catch (e) {
+        // Fallback
+        window.CURRENCY = 'USD';
+        window.CURRENCY_SYMBOL = '$';
+        window.CONVERSION_RATE = 1;
+    }
+    }
+    detectAndSetCurrency();
+    </script>
+</head>
+<body>
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon"></i>
+        <i class="fas fa-sun"></i>
+    </button>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="/" class="logo"><img src="images/logo1.png" alt="logo"><span> CCŁoud</span></a>
+            
+            <div class="nav-links" id="navLinks">
+                <a href="#home">Home</a>
+                <a href="#products">Products</a>
+                <a href="#offer">What We Offer</a>
+                <a href="#reviews">Reviews</a>
+                <a href="/contact">Contact</a>
+                <a href="/services">Services</a>
+                <a href="/cart" class="cart-link">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </a>
+            </div>
+            
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">Premium <span class="highlight">Digital Resources</span> for Your Success</h1>
+                <p class="hero-subtitle">Premium digital products <strong>&</strong> professional web design, development, and marketing services.</p>
+                <div class="hero-buttons">
+                    <a href="#products" class="btn-primary btn-large">Explore Products <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <h3>50+</h3>
+                        <p>Digital Resources</p>
+                    </div>
+                    <div class="stat">
+                        <h3>98%</h3>
+                        <p>Satisfaction Rate</p>
+                    </div>
+                    <div class="stat">
+                        <h3>24/7</h3>
+                        <p>Instant Access</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="image-placeholder">
+                    <div class="floating-card card1">
+                        <i class="fas fa-tools"></i>
+                        <h4>SEO Tools</h4>
+                    </div>
+                    <div class="floating-card card2">
+                        <i class="fas fa-envelope"></i>
+                        <h4>Email Lists</h4>
+                    </div>
+                    <div class="floating-card card3">
+                        <i class="fas fa-chart-line"></i>
+                        <h4>Analytics</h4>
+                    </div>
+                    <div class="main-image">
+                        <i class="fas fa-cloud-download-alt"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Company Logos Section -->
+    <section class="company-logos">
+        <div class="container">
+            <div class="section-header">
+                <h2>Trusted by <span class="highlight">Leading Companies</span></h2>
+                <p>We've provided digital resources to industry leaders across various sectors</p>
+            </div>
+            
+            <div class="logos-scroll-container">
+                <div class="logos-track" id="logosTrack">
+                    <div class="logo-item">
+                        <div class="logo-box">Imarku</div>
+                    </div>
+                    <div class="logo-item">
+                        <div class="logo-box">Everetts Place</div>
+                    </div>
+                    <div class="logo-item">
+                        <div class="logo-box">Chuuch House</div>
+                    </div>
+                    <div class="logo-item">
+                        <div class="logo-box">Philoxeniaspace Int.</div>
+                    </div>
+                    <div class="logo-item">
+                        <div class="logo-box">GrowthLab</div>
+                    </div>
+                    <div class="logo-item">
+                        <div class="logo-box">Lou & Lola</div>
+                    </div>
+                    <div class="logo-item">
+                        <div class="logo-box">BrandBoost</div>
+                    </div>
+                    <div class="logo-item">
+                        <div class="logo-box">Dickson Street Cider</div>
+                    </div>
+                    <div class="logo-item">
+                        <div class="logo-box">Shaan Dynasty</div>
+                    </div>
+                    <div class="logo-item">
+                        <div class="logo-box">My Dapper Pet</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What We Offer Section -->
+    <section class="offer" id="offer">
+        <div class="container">
+            <div class="section-header">
+                <h2>What We <span class="highlight">Offer</span></h2>
+                <p>Comprehensive digital solutions to power your business growth</p>
+            </div>
+            
+            <div class="offer-grid">
+                <div class="offer-item">
+                    <div class="offer-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>Conversion Experience Design</h3>
+                    <p>Optimize user journeys for maximum conversions and customer satisfaction.</p>
+                </div>
+                
+                <div class="offer-item">
+                    <div class="offer-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>Intelligent Growth Automation</h3>
+                    <p>Automate marketing workflows to scale your business efficiently.</p>
+                </div>
+                
+                <div class="offer-item">
+                    <div class="offer-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Website Themes</h3>
+                    <p>Premium responsive themes for various industries and purposes.</p>
+                </div>
+
+                <div class="offer-item">
+                    <div class="offer-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Predictive Marketing Intelligence</h3>
+                    <p>AI-powered insights...</p>
+                </div>
+                
+                <div class="offer-item">
+                    <div class="offer-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>Future-ready Innovation</h3>
+                    <p>Cutting-edge solutions designed for tomorrow's digital landscape.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section class="products" id="products">
+        <div class="container">
+            <div class="section-header">
+                <h2>Featured <span class="highlight">Products</span></h2>
+                <p>Our most popular digital tools and resources</p>
+            </div>
+            
+            <div class="products-grid">
+                <div class="product-card" data-product-id="cro-software">
+                    <div class="product-badge">Bestseller</div>
+                   <img src="images/products/cro-software.png" 
+                    alt="Conversion Rate Optimization Software" 
+                    class="product-image"
+                    loading="lazy">
+                    <h3>Conversion Rate Optimization Software</h3>
+                    <p>Advanced tool to analyze and optimize conversion rates across your digital properties.</p>
+                    <div class="product-price">$229.99</div>
+                    <button class="btn-product">View Details</button>
+                </div>
+                
+                <div class="product-card" data-product-id="onpage-seo">
+                    <div class="product-badge">Popular</div>
+                    <img src="images/products/onpage-seo.png" 
+                    alt="Conversion Rate Optimization Software" 
+                    class="product-image"
+                    loading="lazy">
+                    <h3>On-Page SEO</h3>
+                    <p>Comprehensive on-page optimization tool for better search engine rankings.</p><br><br>
+                    <div class="product-price">$99.19</div>
+                    <button class="btn-product">View Details</button>
+                </div>
+                
+                <div class="product-card" data-product-id="technical-seo-audit">
+                    <div class="product-badge">Essential</div>
+                    <img src="images/products/technical-seo-audit.png" 
+                    alt="Conversion Rate Optimization Software" 
+                    class="product-image"
+                    loading="lazy">
+                    <h3>Technical SEO Audit & Fix Tool</h3>
+                    <p>Complete technical SEO analysis and automated fixing tool.</p><br>
+                    <div class="product-price">$150.92</div>
+                    <button class="btn-product">View Details</button>
+                </div>
+            </div>
+            
+            <!-- Additional Products (Hidden by default) -->
+            <div class="more-products" id="moreProducts">
+                <div class="products-grid">
+                    <div class="product-card" data-product-id="loading-speed-optimization-tools-2-0">
+                        <img src="images/products/loading-speed-optimization-tools-2-0.png" 
+                    alt="Conversion Rate Optimization Software" 
+                    class="product-image"
+                    loading="lazy">
+                        <h3>Loading Speed Optimization Tools 2.0</h3>
+                        <p>Speed is the new currency in eCommerce and make your Shopify store lightning-fast and deliver the best user experience with our Loading Speed Optimization Tools.</p>
+                        <div class="product-price">$150.00</div>
+                        <button class="btn-product">View Details</button>
+                    </div>
+                    
+                    <div class="product-card" data-product-id="sitemap-submission">
+                        <img src="images/products/sitemap-submission.png" 
+                        alt="Conversion Rate Optimization Software" 
+                        class="product-image"
+                        loading="lazy">
+                        <h3>Sitemap XML Crawlability Tools</h3>
+                        <p>Automated sitemap generation and submission to search engines.</p>
+                        <div class="product-price">$78.91</div>
+                        <button class="btn-product">View Details</button>
+                    </div>
+                    
+                    <div class="product-card" data-product-id="google-shopping-listing">
+                        <img src="images/products/google-shopping-listing.png" 
+                        alt="Conversion Rate Optimization Software" 
+                        class="product-image"
+                        loading="lazy">
+                        <h3>Google Shopping Products Listing</h3>
+                        <p>Tool to create and manage Google Shopping product listings efficiently.</p>
+                        <div class="product-price">$149.99</div>
+                        <button class="btn-product">View Details</button>
+                    </div>
+                    
+                    <div class="product-card" data-product-id="deadlinks-fixer">
+                        <img src="images/products/deadlinks-fixer.png" 
+                        alt="Conversion Rate Optimization Software" 
+                        class="product-image"
+                        loading="lazy">
+                        <h3>Deadlinks Fixing Tool</h3>
+                        <p>Automatically find and fix broken links across your website.</p>
+                        <div class="product-price">$70.99</div>
+                        <button class="btn-product">View Details</button>
+                    </div>
+                    
+                    <div class="product-card" data-product-id="robots-txt-tool">
+                        <img src="images/products/robots-txt-tool.png" 
+                        alt="Conversion Rate Optimization Software" 
+                        class="product-image"
+                        loading="lazy">
+                        <h3>Robots TXT File Update Tool</h3>
+                        <p>Manage and optimize your robots TXT file for better crawling.</p>
+                        <div class="product-price">$115.99</div>
+                        <button class="btn-product">View Details</button>
+                    </div>
+                    
+                    <div class="product-card" data-product-id="backlink-builder">
+                        <img src="images/products/backlink-builder.png" 
+                        alt="Conversion Rate Optimization Software" 
+                        class="product-image"
+                        loading="lazy">
+                        <h3>Backlink Building Tool</h3>
+                        <p>Comprehensive tool for building high-quality backlinks to your site.</p>
+                        <div class="product-price">$220.99</div>
+                        <button class="btn-product">View Details</button>
+                    </div>
+
+                    <!-- new products -->
+                     <div class="product-card" data-product-id="shopify-theme">
+                        <img src="images/products/shopify-theme.png" 
+                        alt="shopify Premium Theme" 
+                        class="product-image"
+                        loading="lazy">
+                        <h3>Shopify Premium Theme and Customization</h3>
+                        <p>Premium Shopify themes with expert customization to create fast, modern, and high-converting online stores.</p>
+                        <div class="product-price">$250.99</div>
+                        <button class="btn-product">View Details</button>
+                    </div>
+
+                    <div class="product-card" data-product-id="ssl-certificate-tools">
+                        <img src="images/products/ssl-certificate-tools.png" 
+                        alt="SSL Certificate Tools" 
+                        class="product-image"
+                        loading="lazy">
+                        <h3>SSL Certificate Tools</h3>
+                        <p>Secure your website and build customer trust with easy-to-manage SSL certificate tools.</p>
+                        <div class="product-price">$200.99</div>
+                        <button class="btn-product">View Details</button>
+                    </div>
+
+                    <div class="product-card" data-product-id="trust-badge-tools">
+                        <img src="images/products/trust-badge-tools.png" 
+                        alt="Trust Badge Tools" 
+                        class="product-image"
+                        loading="lazy">
+                        <h3>Trust Badge Tools</h3>
+                        <p>Boost conversions with professional trust badges that reassure customers at checkout.</p>
+                        <div class="product-price">$100.99</div>
+                        <button class="btn-product">View Details</button>
+                    </div>
+
+                    <div class="product-card" data-product-id="email-marketing-tools">
+                        <img src="images/products/email-marketing-tools.png" 
+                        alt="Email Marketing Tools" 
+                        class="product-image"
+                        loading="lazy">
+                        <h3>Email Marketing Tools</h3>
+                        <p>Create, automate, and optimize email campaigns that drive engagement and sales.</p>
+                        <div class="product-price">$200.99</div>
+                        <button class="btn-product">View Details</button>
+                    </div>
+
+                    <div class="product-card" data-product-id="google-merchant-center-tools">
+                        <img src="images/products/google-merchant-center-tools.png" 
+                        alt="Google Merchant Center Tools" 
+                        class="product-image"
+                        loading="lazy">
+                        <h3>Google Merchant Center Tools</h3>
+                        <p>Optimize and manage product feeds to increase visibility on Google Shopping.</p>
+                        <div class="product-price">$100.99</div>
+                        <button class="btn-product">View Details</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="view-more-container">
+                <button class="btn-secondary" id="viewMoreBtn">
+                    <span class="show-text">View More Products</span>
+                    <span class="hide-text">View Less Products</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container cta-container">
+            <div class="cta-content">
+                <h2>Ready to access premium digital resources?</h2>
+                <p>Join thousands of satisfied customers who have accelerated their projects with our resources.</p>
+                <a href="#products" class="btn-primary btn-large">Explore All Products</a>
+            </div>
+            <div class="cta-image">
+                <i class="fas fa-rocket"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews" id="reviews">
+        <div class="container">
+            <div class="section-header">
+                <h2>Customer <span class="highlight">Reviews</span></h2>
+                <p>What our customers say about our digital products</p>
+            </div>
+            
+            <div class="reviews-scroll-container">
+                <div class="reviews-track" id="reviewsTrack">
+                    <!-- Reviews will be dynamically added by JavaScript -->
+                </div>
+            </div>
+            
+            <div class="reviews-controls">
+                <button class="review-control-btn" id="prevReview">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="review-dots" id="reviewDots"></div>
+                <button class="review-control-btn" id="nextReview">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="/" class="logo"><img src="images/logo1.png" alt="logo"><span> CCŁoud</span></a>
+                    <p>Premium digital products and professional web services for growing businesses.</p>
+                    <div class="social-links">
+                        <a href="https://twitter.com/yourusername" target="_blank" rel="noopener" aria-label="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://facebook.com/yourpage" target="_blank" rel="noopener" aria-label="Facebook">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="https://instagram.com/ccloud.ai" target="_blank" rel="noopener" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://linkedin.com/company/yourcompany" target="_blank" rel="noopener" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Products</h4>
+                    <a href="#products">All Products</a>
+                    <a href="#products">SEO Tools</a>
+                    <a href="#products">Email Marketing</a>
+                    <a href="#products">Website Themes</a>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <a href="/about-us">About Us</a>
+                    <a href="/contact">Contact Us</a>
+                    <a href="/faq">FAQ</a>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <a href="/faq">Help Center</a>
+                    <a href="/faq">FAQ</a>
+                    <a href="/terms-of-service">Terms of Service</a>
+                    <a href="/privacy-policy">Privacy Policy</a>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe for updates on new resources</p>
+                    <div class="newsletter">
+                        <input type="email" placeholder="Your email">
+                        <button><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 CCŁoud. All rights reserved. For personal branding purposes only.</p>
+                <div class="footer-links">
+                    <a href="/privacy-policy">Privacy Policy</a>
+                    <a href="/terms-of-service">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/navigation.js"></script>
+    <script src="js/products-data.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/ecommerce.js"></script>
+</body>
+</html>

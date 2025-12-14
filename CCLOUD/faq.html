@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ | CCŁoud</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/ecommerce.css">
+    <link rel="icon" type="image/png" sizes="512x512" href="images/favicon-512x512.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="images/android-chrome-192x192.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+    // Auto-detect country → set currency (USD for international, NGN for Nigeria)
+    async function detectAndSetCurrency() {
+    try {
+        const res = await fetch('https://ipapi.co/json/');
+        const data = await res.json();
+        const isNigeria = data.country_code === 'NG';
+        
+        window.CURRENCY = isNigeria ? 'NGN' : 'USD';
+        window.CURRENCY_SYMBOL = isNigeria ? '₦' : '$';
+        window.CONVERSION_RATE = isNigeria ? 1600 : 1; // Update monthly (Dec 2025 rate)
+        
+        document.documentElement.setAttribute('data-currency', window.CURRENCY);
+    } catch (e) {
+        // Fallback
+        window.CURRENCY = 'USD';
+        window.CURRENCY_SYMBOL = '$';
+        window.CONVERSION_RATE = 1;
+    }
+    }
+    detectAndSetCurrency();
+    </script>
+    
+</head>
+<body>
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon"></i>
+        <i class="fas fa-sun"></i>
+    </button>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo"><img src="images/logo1.png" alt="logo"><span> CCŁoud</span></a>
+            
+            <div class="nav-links" id="navLinks">
+                <a href="/">Home</a>
+                <a href="/#products">Products</a>
+                <a href="/#offer">What We Offer</a>
+                <a href="/#reviews">Reviews</a>
+                <a href="/contact">Contact</a>
+                <a href="/services">Services</a>
+                <a href="/cart" class="cart-link">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </a>
+            </div>
+            
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- FAQ Content -->
+    <section class="page-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>Frequently Asked Questions</h1>
+                <p class="page-subtitle">Find answers to common questions about our products and services</p>
+            </div>
+            
+            <div class="faq-search">
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="faqSearch" placeholder="Search for questions or keywords...">
+                </div>
+            </div>
+            
+            <div class="faq-categories">
+                <button class="category-btn active" data-category="all">All Questions</button>
+                <button class="category-btn" data-category="products">Products</button>
+                <button class="category-btn" data-category="account">Account & Billing</button>
+                <button class="category-btn" data-category="technical">Technical Support</button>
+                <button class="category-btn" data-category="licensing">Licensing & Usage</button>
+            </div>
+            
+            <div class="faq-container">
+                <div class="faq-item" data-categories="products,technical">
+                    <div class="faq-question">
+                        <h3>What file formats do your digital products come in?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Our products come in various formats depending on the type:</p>
+                        <ul>
+                            <li>Website Themes: HTML, CSS, JS files with documentation</li>
+                            <li>Email Lists: CSV, Excel, or TXT formats</li>
+                            <li>SEO Tools: Web-based applications or software downloads</li>
+                            <li>Digital Resources: PDF, DOCX, or ZIP archives</li>
+                        </ul>
+                        <p>Each product page specifies the exact formats included.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" data-categories="account,billing">
+                    <div class="faq-question">
+                        <h3>What is your refund policy?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We offer a 14-day refund policy for any product that is defective or not as described. To request a refund:</p>
+                        <ol>
+                            <li>Contact our support team within 14 days of purchase</li>
+                            <li>Provide your order number and reason for the refund request</li>
+                            <li>We'll review your request and process refunds within 3-5 business days</li>
+                        </ol>
+                        <p>Note: Refunds are not available for products that have been downloaded or accessed.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" data-categories="licensing">
+                    <div class="faq-question">
+                        <h3>Can I use your products for commercial projects?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, all our products come with a commercial license that allows you to use them for both personal and commercial projects. The license includes:</p>
+                        <ul>
+                            <li>Unlimited projects for yourself or your clients</li>
+                            <li>No attribution required (though appreciated)</li>
+                            <li>Lifetime updates for purchased products</li>
+                            <li>Right to modify and customize as needed</li>
+                        </ul>
+                        <p>You cannot resell or redistribute our products as your own.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" data-categories="technical,products">
+                    <div class="faq-question">
+                        <h3>Do your website themes work with WordPress?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We offer both regular HTML themes and WordPress themes:</p>
+                        <ul>
+                            <li><strong>HTML Themes:</strong> Static websites that work on any hosting</li>
+                            <li><strong>WordPress Themes:</strong> Specifically designed for WordPress CMS</li>
+                            <li><strong>Responsive Design:</strong> All themes are mobile-responsive</li>
+                            <li><strong>Browser Compatibility:</strong> Works on all modern browsers</li>
+                        </ul>
+                        <p>Each product clearly indicates if it's for WordPress or regular HTML.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" data-categories="account">
+                    <div class="faq-question">
+                        <h3>How do I access my purchased products?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>After purchase, you can access your products in three ways:</p>
+                        <ol>
+                            <li><strong>Instant Download:</strong> Download links are provided immediately after payment</li>
+                            <li><strong>Account Dashboard:</strong> Log into your account to access all purchases</li>
+                            <li><strong>Email Delivery:</strong> Download links are also emailed to your registered email</li>
+                        </ol>
+                        <p>All purchases are stored in your account for lifetime access.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" data-categories="products,technical">
+                    <div class="faq-question">
+                        <h3>Are your email lists GDPR compliant?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, all our email lists are GDPR compliant. We ensure:</p>
+                        <ul>
+                            <li>All contacts have given explicit consent to receive communications</li>
+                            <li>Regular list cleaning and verification</li>
+                            <li>Opt-out options are clearly provided</li>
+                            <li>No spam or purchased lists</li>
+                        </ul>
+                        <p>We recommend you also comply with GDPR regulations in your email marketing practices.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" data-categories="technical">
+                    <div class="faq-question">
+                        <h3>What kind of support do you offer?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We offer comprehensive support through multiple channels:</p>
+                        <ul>
+                            <li><strong>Documentation:</strong> Detailed guides for each product</li>
+                            <li><strong>Email Support:</strong> support@ccloud.33mail.com (24-48 hour response)</li>
+                            <li><strong>Knowledge Base:</strong> Extensive articles and tutorials</li>
+                            <li><strong>Community Forum:</strong> Connect with other users</li>
+                            <li><strong>Video Tutorials:</strong> Step-by-step implementation guides</li>
+                        </ul>
+                        <p>Premium support is available for enterprise clients.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" data-categories="licensing,products">
+                    <div class="faq-question">
+                        <h3>Can I modify the products I purchase?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Absolutely! Our license allows full customization:</p>
+                        <ul>
+                            <li>Modify code, design, and functionality as needed</li>
+                            <li>Combine with other products or frameworks</li>
+                            <li>Use in client projects with no additional fees</li>
+                            <li>Remove branding and add your own</li>
+                        </ul>
+                        <p>The only restriction is that you cannot resell the original or modified product as a template or theme.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" data-categories="account,billing">
+                    <div class="faq-question">
+                        <h3>What payment methods do you accept?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We accept all major payment methods:</p>
+                        <ul>
+                            <li>Credit/Debit Cards (Visa, MasterCard, American Express)</li>
+                            <li>PayPal</li>
+                            <li>Apple Pay</li>
+                            <li>Google Pay</li>
+                            <li>Bank Transfers (for enterprise purchases)</li>
+                        </ul>
+                        <p>All payments are processed through secure, encrypted channels. We never store your payment information.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" data-categories="products">
+                    <div class="faq-question">
+                        <h3>How often are your products updated?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We regularly update our products to ensure compatibility and incorporate new features:</p>
+                        <ul>
+                            <li><strong>Monthly Updates:</strong> Security patches and bug fixes</li>
+                            <li><strong>Quarterly Updates:</strong> Feature enhancements and improvements</li>
+                            <li><strong>Annual Updates:</strong> Major redesigns and new versions</li>
+                            <li><strong>Emergency Updates:</strong> Critical security issues (as needed)</li>
+                        </ul>
+                        <p>All updates are free for existing customers.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="faq-contact">
+                <h2>Still have questions?</h2>
+                <p>Can't find what you're looking for? Our support team is here to help.</p>
+                <a href="contact.html" class="btn-primary btn-large">
+                    <i class="fas fa-envelope"></i> Contact Support
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo"><img src="images/logo1.png" alt="logo"><span> CCŁoud</span></a>
+                    <p>Premium digital products and professional web services for growing businesses.</p>
+                    <div class="social-links">
+                        <a href="https://twitter.com/yourusername" target="_blank" rel="noopener" aria-label="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://facebook.com/yourpage" target="_blank" rel="noopener" aria-label="Facebook">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="https://instagram.com/cclou.ai" target="_blank" rel="noopener" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://linkedin.com/company/yourcompany" target="_blank" rel="noopener" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Products</h4>
+                    <a href="index.html#products">All Products</a>
+                    <a href="index.html#products">SEO Tools</a>
+                    <a href="index.html#products">Email Marketing</a>
+                    <a href="index.html#products">Website Themes</a>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <a href="about-us.html">About Us</a>
+                    <a href="contact.html">Contact Us</a>
+                    <a href="faq.html">FAQ</a>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <a href="faq.html">Help Center</a>
+                    <a href="faq.html">FAQ</a>
+                    <a href="terms-of-service.html">Terms of Service</a>
+                    <a href="privacy-policy.html">Privacy Policy</a>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe for updates on new resources</p>
+                    <div class="newsletter">
+                        <input type="email" placeholder="Your email">
+                        <button><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 CCŁoud. All rights reserved. For personal branding purposes only.</p>
+                <div class="footer-links">
+                    <a href="privacy-policy.html">Privacy Policy</a>
+                    <a href="terms-of-service.html">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="js/navigation.js"></script>
+    <script src="js/products-data.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/ecommerce.js"></script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+/* css/services.css - Refined Styles Matching Screenshot (Minimal, Clean Cards) */
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); /* 2-column on desktop, stacks on mobile */
+    gap: 40px; /* Matches screenshot spacing between cards */
+    margin: 60px auto;
+    max-width: 1000px; /* Keeps it centered and not too wide */
+}
+
+.service-card {
+    background: var(--white); /* White background as in screenshot */
+    border-radius: var(--border-radius); /* 12px from your theme */
+    padding: 30px; /* Matches card padding in screenshot */
+    border: none; /* No borders visible */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); /* Very subtle shadow, not heavy */
+    transition: var(--transition); /* Smooth hover from your theme */
+    text-align: left; /* Left-aligned text as in screenshot */
+}
+
+body.dark-mode .service-card {
+    background: #2d3436;
+    color: #f8f9fa;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.service-card:hover {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Light lift on hover, subtle */
+    transform: translateY(-2px); /* Matches clean interaction feel */
+}
+
+/* Service Icon (if using; screenshot crops but assumes small, centered) */
+.service-card i {
+    font-size: 2.5rem; /* Smaller than previous, not dominant */
+    color: var(--primary-color);
+    display: block;
+    margin: 0 auto 20px; /* Centered, with space below */
+    text-align: center;
+}
+
+body.dark-mode .service-card i {
+    color: var(--primary-color);
+}
+
+/* Headings - Bold, large as in screenshot */
+.service-card h3 {
+    font-size: 2.2rem; /* Matches screenshot heading size */
+    font-weight: 700; /* Bold */
+    margin-bottom: 15px;
+    color: var(--text-dark);
+    line-height: 1.2;
+}
+
+body.dark-mode .service-card h3 {
+    color: #f8f9fa;
+}
+
+/* Intro Paragraph */
+.service-card p {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+body.dark-mode .service-card p {
+    color: #adb5bd;
+}
+
+/* Bulleted List - Standard bullets as in screenshot (no custom checkmarks) */
+.service-card ul {
+    list-style-type: disc; /* Default bullets (•) matching screenshot */
+    padding-left: 20px; /* Standard indent */
+    margin-bottom: 30px;
+}
+
+.service-card li {
+    font-size: 1rem;
+    color: var(--text-dark);
+    padding: 5px 0; /* Light spacing between items */
+    line-height: 1.5;
+}
+
+body.dark-mode .service-card li {
+    color: #adb5bd;
+}
+
+/* Buttons - Blue, rounded, as in screenshot */
+.service-card .btn-primary {
+    display: inline-block;
+    background: var(--primary-color); /* #4361ee blue */
+    color: white;
+    padding: 12px 24px; /* Matches button size in screenshot */
+    border: none;
+    border-radius: 6px; /* Slightly less rounded than theme default */
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 2px 8px rgba(67, 97, 238, 0.2); /* Subtle shadow matching screenshot */
+}
+
+.service-card .btn-primary:hover {
+    background: var(--primary-dark); /* Darker blue on hover */
+    box-shadow: 0 4px 12px rgba(67, 97, 238, 0.3);
+    transform: translateY(-1px);
+    color: white;
+}
+
+/* Page Header (Centered, as inferred for consistency) */
+.page-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.page-header h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.page-subtitle {
+    font-size: 1.2rem;
+    color: var(--text-light);
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* Responsive - Stack to 1-column on tablet/mobile (ensures screenshot's desktop view adapts) */
+@media (max-width: 992px) {
+    .services-grid {
+        grid-template-columns: 1fr; /* Single column */
+        gap: 30px;
+        max-width: 600px;
+    }
+    
+    .service-card {
+        padding: 25px;
+    }
+    
+    .service-card h3 {
+        font-size: 1.8rem;
+    }
+    
+    .page-header h1 {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .services-grid {
+        gap: 25px;
+        margin: 40px auto;
+    }
+    
+    .service-card {
+        padding: 20px;
+    }
+    
+    .service-card h3 {
+        font-size: 1.6rem;
+    }
+    
+    .service-card ul {
+        padding-left: 15px;
+    }
+    
+    .service-card li {
+        font-size: 0.95rem;
+    }
+    
+    .page-header h1 {
+        font-size: 2rem;
+    }
+    
+    .page-subtitle {
+        font-size: 1.1rem;
+    }
+    
+    .service-card .btn-primary {
+        width: 100%; /* Full-width buttons on small screens */
+        text-align: center;
+    }
+}
+
+/* Dark Mode Tweaks for Text Readability */
+body.dark-mode .service-card ul {
+    padding-left: 20px;
+}
+
+body.dark-mode .page-subtitle {
+    color: #adb5bd;
+}

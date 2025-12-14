@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart | CCŁoud</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/ecommerce.css">
+    <link rel="icon" type="image/png" sizes="512x512" href="images/favicon-512x512.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="images/android-chrome-192x192.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+    // Auto-detect country → set currency (USD for international, NGN for Nigeria)
+    async function detectAndSetCurrency() {
+    try {
+        const res = await fetch('https://ipapi.co/json/');
+        const data = await res.json();
+        const isNigeria = data.country_code === 'NG';
+        
+        window.CURRENCY = isNigeria ? 'NGN' : 'USD';
+        window.CURRENCY_SYMBOL = isNigeria ? '₦' : '$';
+        window.CONVERSION_RATE = isNigeria ? 1600 : 1; // Update monthly (Dec 2025 rate)
+        
+        document.documentElement.setAttribute('data-currency', window.CURRENCY);
+    } catch (e) {
+        // Fallback
+        window.CURRENCY = 'USD';
+        window.CURRENCY_SYMBOL = '$';
+        window.CONVERSION_RATE = 1;
+    }
+    }
+    detectAndSetCurrency();
+    </script>
+    
+</head>
+<body>
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon"></i>
+        <i class="fas fa-sun"></i>
+    </button>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="/" class="logo"><img src="images/logo1.png" alt="logo"><span> CCŁoud</span></a>
+            
+            <div class="nav-links" id="navLinks">
+                <a href="/">Home</a>
+                <a href="/#products">Products</a>
+                <a href="/#offer">What We Offer</a>
+                <a href="/#reviews">Reviews</a>
+                <a href="/contact">Contact</a>
+                <a href="/services">Services</a>
+                <a href="/cart" class="cart-link">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </a>
+            </div>
+            
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Cart Content -->
+    <section class="page-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>Cart</h1>
+                <p class="page-subtitle">Review your items before checkout</p>
+            </div>
+            
+            <div class="cart-layout">
+                <div class="cart-main">
+                    <div id="cartContainer">
+                        <!-- Cart items will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="cart-sidebar">
+                    <div class="cart-summary" id="cartSummary">
+                        <!-- Summary will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="/" class="logo"><img src="images/logo1.png" alt="logo"><span> CCŁoud</span></a>
+                    <p>Premium digital products and professional web services for growing businesses.</p>
+                    <div class="social-links">
+                        <a href="https://twitter.com/yourusername" target="_blank" rel="noopener" aria-label="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://facebook.com/yourpage" target="_blank" rel="noopener" aria-label="Facebook">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="https://instagram.com/ccloud.ai" target="_blank" rel="noopener" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://linkedin.com/company/yourcompany" target="_blank" rel="noopener" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Products</h4>
+                    <a href="/#products">All Products</a>
+                    <a href="/#products">SEO Tools</a>
+                    <a href="/#products">Email Marketing</a>
+                    <a href="/#products">Website Themes</a>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <a href="/about-us">About Us</a>
+                    <a href="/contact">Contact Us</a>
+                    <a href="/faq">FAQ</a>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <a href="/faq">Help Center</a>
+                    <a href="/faq">FAQ</a>
+                    <a href="/terms-of-service">Terms of Service</a>
+                    <a href="/privacy-policy">Privacy Policy</a>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe for updates on new resources</p>
+                    <div class="newsletter">
+                        <input type="email" placeholder="Your email">
+                        <button><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 CCŁoud. All rights reserved. For personal branding purposes only.</p>
+                <div class="footer-links">
+                    <a href="/privacy-policy">Privacy Policy</a>
+                    <a href="/terms-of-service">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/products-data.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/ecommerce.js"></script>
+    <script src="js/navigation.js"></script>
+</body>
+</html>

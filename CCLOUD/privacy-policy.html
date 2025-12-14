@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy | CCŁoud</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/ecommerce.css">
+    <link rel="icon" type="image/png" sizes="512x512" href="images/favicon-512x512.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="images/android-chrome-192x192.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+    // Auto-detect country → set currency (USD for international, NGN for Nigeria)
+    async function detectAndSetCurrency() {
+    try {
+        const res = await fetch('https://ipapi.co/json/');
+        const data = await res.json();
+        const isNigeria = data.country_code === 'NG';
+        
+        window.CURRENCY = isNigeria ? 'NGN' : 'USD';
+        window.CURRENCY_SYMBOL = isNigeria ? '₦' : '$';
+        window.CONVERSION_RATE = isNigeria ? 1600 : 1; // Update monthly (Dec 2025 rate)
+        
+        document.documentElement.setAttribute('data-currency', window.CURRENCY);
+    } catch (e) {
+        // Fallback
+        window.CURRENCY = 'USD';
+        window.CURRENCY_SYMBOL = '$';
+        window.CONVERSION_RATE = 1;
+    }
+    }
+    detectAndSetCurrency();
+    </script>
+    
+</head>
+<body>
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon"></i>
+        <i class="fas fa-sun"></i>
+    </button>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo"><img src="images/logo1.png" alt="logo"><span> CCŁoud</span></a>
+            
+            <div class="nav-links" id="navLinks">
+                <a href="/">Home</a>
+                <a href="/#products">Products</a>
+                <a href="/#offer">What We Offer</a>
+                <a href="/#reviews">Reviews</a>
+                <a href="/contact">Contact</a>
+                <a href="/services">Services</a>
+                <a href="/cart" class="cart-link">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </a>
+            </div>
+            
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Privacy Policy Content -->
+    <section class="page-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>Privacy Policy</h1>
+                <p class="page-subtitle">Last updated: December 2023</p>
+            </div>
+            
+            <div class="content-wrapper">
+                <div class="content-section">
+                    <h2>Introduction</h2>
+                    <p>Welcome to CCŁoud. We are committed to protecting your personal information and your right to privacy. If you have any questions or concerns about this privacy notice or our practices with regard to your personal information, please contact us at privacy@ccloud.33mail.com.</p>
+                </div>
+                
+                <div class="content-section">
+                    <h2>Information We Collect</h2>
+                    <p>We collect personal information that you voluntarily provide to us when you register on the website, express an interest in obtaining information about us or our products and services, when you participate in activities on the website, or otherwise when you contact us.</p>
+                    
+                    <h3>Personal Information You Disclose to Us</h3>
+                    <p>We collect personal information that you voluntarily provide to us when you register on the website, express an interest in obtaining information about us or our products and services, when you participate in activities on the website, or otherwise when you contact us.</p>
+                    
+                    <h3>Information Automatically Collected</h3>
+                    <p>We automatically collect certain information when you visit, use, or navigate the website. This information does not reveal your specific identity but may include device and usage information.</p>
+                </div>
+                
+                <div class="content-section">
+                    <h2>How We Use Your Information</h2>
+                    <p>We use personal information collected via our website for a variety of business purposes described below. We process your personal information for these purposes in reliance on our legitimate business interests, in order to enter into or perform a contract with you, with your consent, and/or for compliance with our legal obligations.</p>
+                    
+                    <ul class="content-list">
+                        <li>To facilitate account creation and logon process</li>
+                        <li>To send you marketing and promotional communications</li>
+                        <li>To send administrative information to you</li>
+                        <li>To protect our services</li>
+                        <li>To enforce our terms, conditions, and policies</li>
+                        <li>To respond to legal requests and prevent harm</li>
+                    </ul>
+                </div>
+                
+                <div class="content-section">
+                    <h2>Sharing Your Information</h2>
+                    <p>We only share information with your consent, to comply with laws, to provide you with services, to protect your rights, or to fulfill business obligations.</p>
+                    
+                    <h3>Third-Party Service Providers</h3>
+                    <p>We may share your data with third-party vendors, service providers, contractors, or agents who perform services for us or on our behalf and require access to such information to do that work.</p>
+                </div>
+                
+                <div class="content-section">
+                    <h2>Data Security</h2>
+                    <p>We have implemented appropriate technical and organizational security measures designed to protect the security of any personal information we process. However, please also remember that we cannot guarantee that the internet itself is 100% secure.</p>
+                </div>
+                
+                <div class="content-section">
+                    <h2>Your Privacy Rights</h2>
+                    <p>Depending on your location, you may have certain rights regarding your personal information, including:</p>
+                    
+                    <ul class="content-list">
+                        <li>The right to request access to your personal information</li>
+                        <li>The right to request correction of your personal information</li>
+                        <li>The right to request deletion of your personal information</li>
+                        <li>The right to restrict processing of your personal information</li>
+                        <li>The right to data portability</li>
+                        <li>The right to object to processing of your personal information</li>
+                    </ul>
+                </div>
+                
+                <div class="content-section">
+                    <h2>Updates to This Policy</h2>
+                    <p>We may update this privacy policy from time to time. The updated version will be indicated by an updated "Revised" date and the updated version will be effective as soon as it is accessible.</p>
+                </div>
+                
+                <div class="content-section">
+                    <h2>Contact Us</h2>
+                    <p>If you have questions or comments about this policy, you may contact us at:</p>
+                    
+                    <div class="contact-info">
+                        <p><strong>Email:</strong> privacy@ccloud.33mail.com</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="back-home">
+                <a href="index.html" class="btn-primary">
+                    <i class="fas fa-arrow-left"></i> Back to Home
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo"><img src="images/logo1.png" alt="logo"><span> CCŁoud</span></a>
+                    <p>Premium digital products and professional web services for growing businesses.</p>
+                    <div class="social-links">
+                        <a href="https://twitter.com/yourusername" target="_blank" rel="noopener" aria-label="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://facebook.com/yourpage" target="_blank" rel="noopener" aria-label="Facebook">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="https://instagram.com/cclou.ai" target="_blank" rel="noopener" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://linkedin.com/company/yourcompany" target="_blank" rel="noopener" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Products</h4>
+                    <a href="index.html#products">All Products</a>
+                    <a href="index.html#products">SEO Tools</a>
+                    <a href="index.html#products">Email Marketing</a>
+                    <a href="index.html#products">Website Themes</a>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <a href="about-us.html">About Us</a>
+                    <a href="contact.html">Contact Us</a>
+                    <a href="faq.html">FAQ</a>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <a href="faq.html">Help Center</a>
+                    <a href="faq.html">FAQ</a>
+                    <a href="terms-of-service.html">Terms of Service</a>
+                    <a href="privacy-policy.html">Privacy Policy</a>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe for updates on new resources</p>
+                    <div class="newsletter">
+                        <input type="email" placeholder="Your email">
+                        <button><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 CCŁoud. All rights reserved. For personal branding purposes only.</p>
+                <div class="footer-links">
+                    <a href="privacy-policy.html">Privacy Policy</a>
+                    <a href="terms-of-service.html">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="js/navigation.js"></script>
+    <script src="js/products-data.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/ecommerce.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+# netlify.toml - Netlify Configuration
+
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+# Environment variables configuration
+[build.environment]
+  # Public key can be committed - it's meant to be public
+  # Secret key must ONLY be set in Netlify dashboard under Site settings > Environment variables
+
+# Secrets scanning configuration
+[build.processing.secrets]
+  # Exclude public keys from secrets scanning (they're meant to be public)
+  # Only set this for pk_test_* and pk_live_* keys, never for sk_* keys
+  ignored_patterns = []
+
+# Specific page redirects (must come before wildcard)
+[[redirects]]
+  from = "/about-us"
+  to = "/about-us.html"
+  status = 200
+
+[[redirects]]
+  from = "/contact"
+  to = "/contact.html"
+  status = 200
+
+[[redirects]]
+  from = "/faq"
+  to = "/faq.html"
+  status = 200
+
+[[redirects]]
+  from = "/cart"
+  to = "/cart.html"
+  status = 200
+
+[[redirects]]
+  from = "/checkout"
+  to = "/checkout.html"
+  status = 200
+
+[[redirects]]
+  from = "/payment-success"
+  to = "/payment-success.html"
+  status = 200
+
+[[redirects]]
+  from = "/terms-of-service"
+  to = "/terms-of-service.html"
+  status = 200
+
+[[redirects]]
+  from = "/privacy-policy"
+  to = "/privacy-policy.html"
+  status = 200
+
+[[redirects]]
+  from = "/services"
+  to = "/services.html"
+  status = 200
+
+# Handle .html files without extension
+[[redirects]]
+  from = "/*"
+  to = "/:splat.html"
+  status = 200
+  force = false
+  conditions = {Role = []}
+
+# 404 page
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404
+
+# Headers for security
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Content-Security-Policy = "default-src 'self' https://api.paystack.co https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://js.paystack.co; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com;"
+
+# Environment variables should be set in Netlify dashboard:
+# PAYSTACK_SECRET_KEY = "sk_live_..." or "sk_test_..."
+# PAYSTACK_PUBLIC_KEY = "pk_live_..." or "pk_test_..."

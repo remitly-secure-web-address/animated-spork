@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Successful | CCŁoud</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/ecommerce.css">
+    <link rel="icon" type="image/png" sizes="512x512" href="images/favicon-512x512.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="images/android-chrome-192x192.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+    async function detectAndSetCurrency() {
+    try {
+        const res = await fetch('https://ipapi.co/json/');
+        const data = await res.json();
+        const isNigeria = data.country_code === 'NG';
+        
+        window.CURRENCY = isNigeria ? 'NGN' : 'USD';
+        window.CURRENCY_SYMBOL = isNigeria ? '₦' : '$';
+        window.CONVERSION_RATE = isNigeria ? 1600 : 1;
+        
+        document.documentElement.setAttribute('data-currency', window.CURRENCY);
+    } catch (e) {
+        window.CURRENCY = 'USD';
+        window.CURRENCY_SYMBOL = '$';
+        window.CONVERSION_RATE = 1;
+    }
+    }
+    detectAndSetCurrency();
+    </script>
+    
+</head>
+<body>
+    <button class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon"></i>
+        <i class="fas fa-sun"></i>
+    </button>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="/" class="logo"><img src="images/logo1.png" alt="logo"><span> CCŁoud</span></a>
+            
+            <div class="nav-links" id="navLinks">
+                <a href="/">Home</a>
+                <a href="/#products">Products</a>
+                <a href="/#offer">What We Offer</a>
+                <a href="/#reviews">Reviews</a>
+                <a href="/contact">Contact</a>
+                <a href="/services">Services</a>
+            </div>
+            
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <section class="page-content">
+        <div class="container">
+            <div class="success-container" id="mainContainer">
+                <div class="success-icon">
+                    <i class="fas fa-spinner fa-spin"></i>
+                </div>
+                <h1>Verifying Payment...</h1>
+                <p class="success-message">Please wait while we confirm your transaction.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="/" class="logo"><img src="images/logo1.png" alt="logo"><span> CCŁoud</span></a>
+                    <p>Premium digital products and professional web services for growing businesses.</p>
+                    <div class="social-links">
+                        <a href="https://twitter.com/yourusername" target="_blank" rel="noopener" aria-label="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://facebook.com/yourpage" target="_blank" rel="noopener" aria-label="Facebook">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="https://instagram.com/ccloud.ai" target="_blank" rel="noopener" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://linkedin.com/company/yourcompany" target="_blank" rel="noopener" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Products</h4>
+                    <a href="/#products">All Products</a>
+                    <a href="/#products">SEO Tools</a>
+                    <a href="/#products">Email Marketing</a>
+                    <a href="/#products">Website Themes</a>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <a href="/about-us">About Us</a>
+                    <a href="/contact">Contact Us</a>
+                    <a href="/faq">FAQ</a>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <a href="/faq">Help Center</a>
+                    <a href="/faq">FAQ</a>
+                    <a href="/terms-of-service">Terms of Service</a>
+                    <a href="/privacy-policy">Privacy Policy</a>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe for updates on new resources</p>
+                    <div class="newsletter">
+                        <input type="email" placeholder="Your email">
+                        <button><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 CCŁoud. All rights reserved. For personal branding purposes only.</p>
+                <div class="footer-links">
+                    <a href="/privacy-policy">Privacy Policy</a>
+                    <a href="/terms-of-service">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="js/navigation.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/products-data.js"></script>
+    <script>
+        // Product download mapping - UPDATE THESE URLS WITH YOUR ACTUAL DOWNLOAD LINKS
+        const PRODUCT_DOWNLOADS = {
+            'cro-software': 'https://your-storage-url.com/downloads/cro-software.zip',
+            'onpage-seo': 'https://your-storage-url.com/downloads/onpage-seo.zip',
+            'technical-seo-audit': 'https://your-storage-url.com/downloads/technical-seo-audit.zip',
+            'loading-speed-optimization-tools-2-0': 'https://your-storage-url.com/downloads/loading-speed-optimization-tools-2-0.zip',
+            'sitemap-submission': 'https://your-storage-url.com/downloads/sitemap-submission.zip',
+            'google-shopping-listing': 'https://your-storage-url.com/downloads/google-shopping-listing.zip',
+            'deadlinks-fixer': 'https://your-storage-url.com/downloads/deadlinks-fixer.zip',
+            'robots-txt-tool': 'https://your-storage-url.com/downloads/robots-txt-tool.zip',
+            'backlink-builder': 'https://your-storage-url.com/downloads/backlink-builder.zip'
+        };
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const reference = urlParams.get('reference');
+            const mainContainer = document.getElementById('mainContainer');
+            
+            console.log('Payment verification started');
+            console.log('Reference:', reference);
+            
+            if (!reference) {
+                console.error('No reference found in URL');
+                showError('No payment reference found. Please contact support.');
+                return;
+            }
+            
+            try {
+                console.log('Calling verify-payment function...');
+                const response = await fetch(`/.netlify/functions/verify-payment?reference=${reference}`);
+                console.log('Response status:', response.status);
+                
+                const data = await response.json();
+                console.log('Response data:', data);
+                
+                if (data.status && data.data) {
+                    console.log('Payment verified successfully');
+                    
+                    // Get cart items from metadata
+                    let cartItems = [];
+                    try {
+                        if (data.data.metadata && data.data.metadata.cart) {
+                            cartItems = JSON.parse(data.data.metadata.cart);
+                        }
+                    } catch (e) {
+                        console.error('Error parsing cart:', e);
+                    }
+                    
+                    showSuccess(data.data, cartItems);
+                    
+                    // Send order email with download links
+                    try {
+                        await fetch('/.netlify/functions/send-order-email', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                email: data.data.customer.email,
+                                cart: cartItems,
+                                reference: data.data.reference
+                            })
+                        });
+                        console.log('Order email sent');
+                    } catch (emailError) {
+                        console.error('Failed to send email:', emailError);
+                    }
+                    
+                    // Clear cart
+                    localStorage.removeItem('cart');
+                    console.log('Cart cleared');
+                } else {
+                    console.error('Payment verification failed:', data.message);
+                    showError(data.message || 'Payment verification failed');
+                }
+            } catch (error) {
+                console.error('Verification error:', error);
+                showError('Unable to verify payment. Please contact support with reference: ' + reference);
+            }
+        });
+
+        function getProductName(productId) {
+            // Try to get name from products-data.js
+            if (typeof products !== 'undefined') {
+                const product = products.find(p => p.id === productId);
+                if (product) return product.name;
+            }
+            
+            // Fallback to formatted ID
+            return productId.split('-').map(word => 
+                word.charAt(0).toUpperCase() + word.slice(1)
+            ).join(' ');
+        }
+
+        function showSuccess(data, cartItems) {
+            const mainContainer = document.getElementById('mainContainer');
+            
+            // Generate download links HTML
+            let downloadLinksHTML = '';
+            if (cartItems && cartItems.length > 0) {
+                downloadLinksHTML = `
+                    <div class="download-section">
+                        <h3><i class="fas fa-download"></i> Download Your Products</h3>
+                        <p>Click the buttons below to download your purchased products. These links will remain active for 30 days.</p>
+                        <div class="download-links">
+                            ${cartItems.map(item => `
+                                <a href="${PRODUCT_DOWNLOADS[item.id] || '#'}" 
+                                   class="download-btn" 
+                                   download
+                                   ${!PRODUCT_DOWNLOADS[item.id] ? 'onclick="alert(\'Download link not configured. Please check your email or contact support.\'); return false;"' : ''}>
+                                    <span>
+                                        <i class="fas fa-file-archive"></i>
+                                        ${getProductName(item.id)}
+                                    </span>
+                                    <i class="fas fa-download"></i>
+                                </a>
+                            `).join('')}
+                        </div>
+                        <p class="expires"><i class="fas fa-clock"></i> Download links expire in 30 days</p>
+                    </div>
+                `;
+            }
+            
+            mainContainer.innerHTML = `
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h1>Payment Successful!</h1>
+                <p class="success-message">Thank you for your purchase. Your order has been processed successfully.</p>
+                
+                <div class="order-details">
+                    <h3>Order Details</h3>
+                    <div class="order-info">
+                        <p><strong>Transaction Reference:</strong> <span>${data.reference}</span></p>
+                        <p><strong>Amount Paid:</strong> <span>${window.CURRENCY_SYMBOL || '₦'}${data.amount.toFixed(2)}</span></p>
+                        <p><strong>Email:</strong> <span>${data.customer.email}</span></p>
+                    </div>
+                </div>
+                
+                ${downloadLinksHTML}
+                
+                <div class="success-actions">
+                    <h3>What's Next?</h3>
+                    <div class="next-steps">
+                        <div class="step-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4>Check Your Email</h4>
+                                <p>We've sent a confirmation email with your order details and download links to <strong>${data.customer.email}</strong></p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <i class="fas fa-download"></i>
+                            <div>
+                                <h4>Download Your Products</h4>
+                                <p>Click the download buttons above or use the links in your email. Save the files to your device.</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <i class="fas fa-life-ring"></i>
+                            <div>
+                                <h4>Need Help?</h4>
+                                <p>Our support team is here to assist you at support@ccloud.33mail.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="success-buttons">
+                    <a href="/" class="btn-primary btn-large">
+                        <i class="fas fa-home"></i> Back to Home
+                    </a>
+                    <a href="/contact" class="btn-secondary btn-large">
+                        <i class="fas fa-envelope"></i> Contact Support
+                    </a>
+                </div>
+            `;
+        }
+
+        function showError(message) {
+            const mainContainer = document.getElementById('mainContainer');
+            mainContainer.innerHTML = `
+                <div class="error-icon">
+                    <i class="fas fa-times-circle"></i>
+                </div>
+                <h1>Payment Verification Issue</h1>
+                <p class="success-message">${message}</p>
+                <p class="success-message">If you believe this is an error, please contact our support team.</p>
+                <div class="success-buttons">
+                    <a href="/" class="btn-primary btn-large">
+                        <i class="fas fa-home"></i> Back to Home
+                    </a>
+                    <a href="/contact" class="btn-secondary btn-large">
+                        <i class="fas fa-envelope"></i> Contact Support
+                    </a>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

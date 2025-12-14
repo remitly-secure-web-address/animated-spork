@@ -1,0 +1,36 @@
+{
+  
+  "name": "ogbeni",
+  "version": "1.0.0",
+  "description": "CCŁoud - Premium Digital Resources E-commerce Platform",
+  "main": "index.html",
+  "scripts": {
+    "dev": "netlify dev",
+    "serve": "netlify dev",
+    "build": "echo 'No build step required'",
+    "deploy": "netlify deploy --prod",
+    "deploy:test": "netlify deploy"
+  },
+  "keywords": [
+    "ecommerce",
+    "digital-downloads",
+    "netlify",
+    "paystack"
+  ],
+  "author": "CCŁoud",
+  "license": "MIT",
+  "dependencies": {
+    "node-fetch": "^2.6.7"
+  },
+  "devDependencies": {
+    "netlify-cli": "^17.0.0"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+
+  "dependencies": {
+    "node-fetch": "^2.6.7",
+    "@sendgrid/mail": "^7.7.0"
+  }
+}

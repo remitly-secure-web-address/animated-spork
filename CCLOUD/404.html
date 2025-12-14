@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Not Found | CCŁoud</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/ecommerce.css">
+    <link rel="icon" type="image/png" sizes="512x512" href="images/favicon-512x512.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="images/android-chrome-192x192.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+    // Auto-detect country → set currency (USD for international, NGN for Nigeria)
+    async function detectAndSetCurrency() {
+    try {
+        const res = await fetch('https://ipapi.co/json/');
+        const data = await res.json();
+        const isNigeria = data.country_code === 'NG';
+        
+        window.CURRENCY = isNigeria ? 'NGN' : 'USD';
+        window.CURRENCY_SYMBOL = isNigeria ? '₦' : '$';
+        window.CONVERSION_RATE = isNigeria ? 1600 : 1; // Update monthly (Dec 2025 rate)
+        
+        document.documentElement.setAttribute('data-currency', window.CURRENCY);
+    } catch (e) {
+        // Fallback
+        window.CURRENCY = 'USD';
+        window.CURRENCY_SYMBOL = '$';
+        window.CONVERSION_RATE = 1;
+    }
+    }
+    detectAndSetCurrency();
+    </script>
+    
+</head>
+<body>
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon"></i>
+        <i class="fas fa-sun"></i>
+    </button>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="/" class="logo"><img src="images/logo1.png" alt="logo"><span> CCŁoud</span></a>
+            
+            <div class="nav-links" id="navLinks">
+                <a href="/">Home</a>
+                <a href="/#products">Products</a>
+                <a href="/#offer">What We Offer</a>
+                <a href="/#reviews">Reviews</a>
+                <a href="/contact">Contact</a>
+                <a href="/services">Services</a>
+            </div>
+            
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 404 Content -->
+    <section class="page-content">
+        <div class="container">
+            <div class="error-404-container">
+                <div class="error-404-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <h1 class="error-404-title">404</h1>
+                <h2>Page Not Found</h2>
+                <p class="error-404-message">Sorry, the page you're looking for doesn't exist or has been moved.</p>
+                
+                <div class="error-404-actions">
+                    <a href="/" class="btn-primary btn-large">
+                        <i class="fas fa-home"></i> Back to Home
+                    </a>
+                    <a href="/#products" class="btn-secondary btn-large">
+                        <i class="fas fa-shopping-bag"></i> Browse Products
+                    </a>
+                </div>
+                
+                <div class="error-404-links">
+                    <h3>Quick Links</h3>
+                    <div class="quick-links-grid">
+                        <a href="/"><i class="fas fa-home"></i> Home</a>
+                        <a href="/#products"><i class="fas fa-box"></i> Products</a>
+                        <a href="/about-us"><i class="fas fa-info-circle"></i> About Us</a>
+                        <a href="/contact"><i class="fas fa-envelope"></i> Contact</a>
+                        <a href="/faq"><i class="fas fa-question-circle"></i> FAQ</a>
+                        <a href="/cart"><i class="fas fa-shopping-cart"></i> Cart</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="/" class="logo"><img src="images/logo1.png" alt="logo"><span> CCŁoud</span></a>
+                    <p>Premium digital products and professional web services for growing businesses.</p>
+                    <div class="social-links">
+                        <a href="https://twitter.com/yourusername" target="_blank" rel="noopener" aria-label="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://facebook.com/yourpage" target="_blank" rel="noopener" aria-label="Facebook">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="https://instagram.com/ccloud.ai" target="_blank" rel="noopener" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://linkedin.com/company/yourcompany" target="_blank" rel="noopener" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Products</h4>
+                    <a href="/#products">All Products</a>
+                    <a href="/#products">SEO Tools</a>
+                    <a href="/#products">Email Marketing</a>
+                    <a href="/#products">Website Themes</a>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <a href="/about-us">About Us</a>
+                    <a href="/contact">Contact Us</a>
+                    <a href="/faq">FAQ</a>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <a href="/faq">Help Center</a>
+                    <a href="/faq">FAQ</a>
+                    <a href="/terms-of-service">Terms of Service</a>
+                    <a href="/privacy-policy">Privacy Policy</a>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe for updates on new resources</p>
+                    <div class="newsletter">
+                        <input type="email" placeholder="Your email">
+                        <button><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 CCŁoud. All rights reserved. For personal branding purposes only.</p>
+                <div class="footer-links">
+                    <a href="/privacy-policy">Privacy Policy</a>
+                    <a href="/terms-of-service">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/navigation.js"></script>
+    <script src="js/script.js"></script>
+    
+    <style>
+        .error-404-container {
+            text-align: center;
+            padding: 80px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .error-404-icon {
+            width: 120px;
+            height: 120px;
+            background: #ffc107;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+        }
+        
+        .error-404-icon i {
+            font-size: 5rem;
+            color: white;
+        }
+        
+        .error-404-title {
+            font-size: 8rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 0;
+            line-height: 1;
+        }
+        
+        .error-404-container h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .error-404-message {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 40px;
+        }
+        
+        .error-404-actions {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+        }
+        
+        .error-404-links {
+            background: var(--light-bg);
+            padding: 40px;
+            border-radius: var(--border-radius);
+        }
+        
+        .error-404-links h3 {
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        .quick-links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+        
+        .quick-links-grid a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px;
+            background: white;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            color: var(--text-dark);
+            transition: var(--transition);
+        }
+        
+        body.dark-mode .quick-links-grid a {
+            background: #2d3436;
+            color: #f8f9fa;
+        }
+        
+        .quick-links-grid a:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--box-shadow);
+            color: var(--primary-color);
+        }
+        
+        .quick-links-grid a i {
+            color: var(--primary-color);
+        }
+        
+        @media (max-width: 768px) {
+            .error-404-title {
+                font-size: 5rem;
+            }
+            
+            .error-404-container h2 {
+                font-size: 2rem;
+            }
+            
+            .error-404-actions {
+                flex-direction: column;
+            }
+            
+            .error-404-actions .btn-large {
+                width: 100%;
+            }
+            
+            .quick-links-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</body>
+</html>
